@@ -1,0 +1,109 @@
+/* all nav */
+.sitemenu { position: absolute; width: 100%; z-index: 9900; line-height: normal; background: rgba(0, 0, 0, .5); font-size: 16px; }
+    .sitemenu ul { margin: 0; padding: 0; text-align: center; }
+    .sitemenu li { list-style: none; display: block; margin: 0; padding: 0; position: relative; line-height: normal; vertical-align: middle; }
+        .sitemenu li a { color: #fff; border-bottom: 2px solid rgba(0, 0, 0, .5); padding: 15px 0px; display: block; text-decoration: none; font-size: inherit; font-family: inherit; box-sizing: border-box; -webkit-transition: all .3s ease-out; -moz-transition: all .3s ease-out; transition: all .3s ease-out; }
+            .sitemenu > ul > li:hover a, .sitemenu li a.active { border-color: #4795f4; }
+
+
+    /* main level */
+    .sitemenu > ul > li { display: inline-block; padding: 0 30px; }
+        .sitemenu > ul > li > a { text-transform: uppercase; font-weight: 500; }
+    .sitemenu ul ul li a { color: #fff; font-size: 15px; border-bottom: 1px solid rgba(150, 150, 150, 0.15); padding: 10px 15px; }
+        .sitemenu ul ul li a:hover { opacity: .6; }
+    .sitemenu > ul > li:hover > a { color: #ffffff; }
+
+    /* first level dd */
+    .sitemenu ul ul { top: auto; width: 220px; position: absolute; z-index: 9900; text-align: left; display: none; background: #313131; }
+    .sitemenu li li { display: block; }
+    .sitemenu ul ul li:last-child a { border-bottom: 0px; }
+    /*.sitemenu ul ul li:last-child { padding-bottom: 30px; background: #313131 url(/Uploads/diller/logo_menu.png) no-repeat 90% 30px; }*/
+
+    /* second level dd */
+    .sitemenu ul ul ul { top: 0; /* dd animtion - change to auto to remove */ left: 220px; }
+    .sitemenu > ul > li:hover > ul > li:hover > ul { opacity: 1; visibility: visible; top: 0; }
+
+    /* .drop-left */
+    .sitemenu > ul > li.drop-left > ul { right: 0; }
+    .sitemenu li.drop-left ul ul { left: auto; right: 220px; }
+
+    /* light theme */
+    .sitemenu.light { background: rgba(255, 255, 255, 1); }
+        .sitemenu.light ul ul { background: rgba(255, 255, 255, 1); }
+        .sitemenu.light li a { color: #000; }
+        .sitemenu.light .menu-toggle, .sitemenu.light .call-btn-mobile, .sitemenu.light .location-btn-mobile { color: rgba(0, 0, 0, 1); }
+
+    /* dark theme */
+    .sitemenu.dark { background: rgba(0, 0, 0, 1); }
+        .sitemenu.dark ul ul { background: rgba(0, 0, 0, 1); }
+        .sitemenu.dark li a { color: #FFF; }
+        .sitemenu.dark .menu-toggle, .sitemenu.dark .call-btn-mobile, .sitemenu.dark .location-btn-mobile { color: rgba(255, 255, 255, 1); }
+    /* sticky nav */
+    .sitemenu.fixed { position: fixed; width: 100%; top: 0; left: 0; z-index: 9999; }
+
+/* only used when 'scrollbarFix' is set to true in the js. This fixes horizontal scrollbar caused by the dd menus that are very long.*/
+body.sitemenu-noscroll-x { overflow-x: hidden; }
+
+/* general styling */
+/*.sitemenu li.has-sub > a:after { content: '\f0d7'; font-family: 'FontAwesome'; margin-left: 10px;  }*/
+.sitemenu li li.has-sub > a:after { content: '\f105'; font-family: 'FontAwesome'; margin-left: 10px; float: right; }
+.sitemenu li.drop-left li.has-sub > a:after { content: '\f104'; font-family: 'FontAwesome'; margin-left: 10px; float: right; }
+.sitemenu.hide-arrows li.has-sub > a:after, .sitemenu.hide-arrows li li.has-sub > a:after, .sitemenu.hide-arrows li.drop-left li.has-sub > a:after { display: none; }
+.sitemenu .menu-toggle, .sitemenu .close-menu, .sitemenu .call-btn-mobile, .sitemenu .location-btn-mobile { display: none; text-transform: uppercase; text-decoration: none; }
+.sitemenu .dd-toggle { display: none; position: absolute; top: 0; right: 0; padding: 0; width: 48px; height: 48px; text-align: center; z-index: 9999; border: 0; }
+    .sitemenu .dd-toggle i { position: absolute; margin: auto; top: 33%; left: 0; right: 0; -webkit-transition: transform .3s ease-out; -moz-transition: transform .3s ease-out; transition: transform .3s ease-out; }
+.sitemenu.mobile > ul > li > a.dd-toggle { padding: 0; }
+.sitemenu li.call-btn-mobile, .sitemenu li.location-btn-mobile { display: none; }
+.sitemenu li.open > a.dd-toggle i { -webkit-transform: rotate(135deg); -ms-transform: rotate(135deg); -o-transform: rotate(135deg); transform: rotate(135deg); }
+
+/* Fallback for slow javascript */
+@media only screen and (max-width : 768px) {
+    .sitemenu { overflow: hidden; display: block; }
+        .sitemenu ul { position: relative; display: none; }
+}
+
+/* mobile nav */
+.sitemenu .menu-toggle, .sitemenu .call-btn-mobile, .sitemenu .location-btn-mobile { color: #777; padding: 15px; box-sizing: border-box; }
+.sitemenu .full { width: 100%; }
+.sitemenu .half { width: 50%; }
+.sitemenu .third { width: 33%; text-align: center; }
+.sitemenu .location-btn-mobile.third { text-align: center; }
+.sitemenu .location-btn-mobile.half { text-align: right; }
+.sitemenu.light .third, .sitemenu.light .half { border-left: 1px solid rgba(0, 0, 0, .15); }
+    .sitemenu.light .third:first-child, .sitemenu.light .half:first-child { border-left: 0; }
+.sitemenu.dark .third, .sitemenu.dark .half { border-left: 1px solid rgba(255, 255, 255, .15); }
+    .sitemenu.dark .third:first-child, .sitemenu.dark .half:first-child { border-left: 0; }
+.sitemenu.mobile { margin-top: 0px; }
+    .sitemenu.mobile.fixed { position: static; }
+    .sitemenu.mobile ul { position: relative; display: none; }
+    .sitemenu.mobile.active { padding-bottom: 0; }
+        .sitemenu.mobile.active > ul { display: block; }
+    .sitemenu.mobile ul { text-align: left; }
+    .sitemenu.mobile > ul > li { display: block; }
+        .sitemenu.mobile > ul > li > a { padding: 15px; }
+    .sitemenu.mobile ul { background: #313131; }
+        .sitemenu.mobile ul ul { position: relative; opacity: 1; visibility: visible; width: auto; display: none; -moz-transition: none; -webkit-transition: none; -o-transition: color 0 ease-in; transition: none; }
+            .sitemenu.mobile ul ul ul { left: auto; top: auto; }
+    .sitemenu.mobile li.drop-left ul ul { right: auto; }
+    .sitemenu.mobile li a { border-bottom: 1px solid rgba(255, 255, 255, .15); color: #fff; }
+    .sitemenu.mobile li.has-sub a { padding-right: 50px; }
+    .sitemenu.mobile > ul { border-top: 1px solid rgba(255, 255, 255, .15); }
+    .sitemenu.mobile.light li a { border-bottom: 1px solid rgba(0, 0, 0, .15); }
+    .sitemenu.mobile.light > ul { border-top: 1px solid rgba(0, 0, 0, .15); }
+    .sitemenu.mobile li a.dd-toggle { border: 0; }
+    .sitemenu.mobile.light li a.dd-toggle { border: 0; }
+    .sitemenu.mobile .menu-toggle, .sitemenu.mobile .dd-toggle, .sitemenu.mobile .close-menu, .sitemenu.mobile .call-btn-mobile, .sitemenu.mobile .location-btn-mobile { display: inline-block; }
+    .sitemenu.mobile li.call-btn-mobile { border-right: 1px solid rgba(255, 255, 255, .1); box-sizing: border-box; }
+    .sitemenu.mobile li.call-btn-mobile, .sitemenu.mobile li.location-btn-mobile { display: inline-block; width: 50%; text-transform: uppercase; text-align: center; }
+        .sitemenu.mobile li.call-btn-mobile.full, .sitemenu.mobile li.location-btn-mobile.full { display: block; width: 100%; text-transform: uppercase; border-right: 0; text-align: left; }
+        .sitemenu.mobile li.call-btn-mobile i, .sitemenu.mobile li.location-btn-mobile i { margin-right: 5px; }
+    .sitemenu.mobile.light ul { background: rgba(255, 255, 255, 1); }
+    .sitemenu.mobile.dark ul { background: rgba(0, 0, 0, 1); }
+        .sitemenu.mobile.dark ul ul { background: rgba(255, 255, 255, .08); }
+    .sitemenu.mobile.light li.call-btn-mobile { border-right: 1px solid rgba(0, 0, 0, .1); }
+    .sitemenu.mobile.top { position: absolute; width: 100%; top: 0; left: 0; z-index: 9999; }
+    .sitemenu.mobile li.has-sub > a:after, .sitemenu.mobile li li.has-sub > a:after, .sitemenu.mobile li.drop-left li.has-sub > a:after { display: none; }
+/* mobile nav */
+@media only screen and (max-width : 420px) {
+    .sitemenu.mobile .call-btn-mobile.third span, .sitemenu.mobile .location-btn-mobile.third span { display: none; }
+}
